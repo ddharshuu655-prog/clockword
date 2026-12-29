@@ -29,6 +29,7 @@ export class Game {
     this.boat = new Boat();
     this.keys = new Set();
     this.docked = false;
+    this.outcome = null;
 
     this._rafId = null;
     this._lastTick = 0;
@@ -41,6 +42,7 @@ export class Game {
     this.boat.reset();
     this.keys.clear();
     this.docked = false;
+    this.outcome = null;
     this.currentPrompt = pickPrompt();
     this._setState(GameState.PLAYING);
     this.onFeedback('', 'neutral');
@@ -104,6 +106,7 @@ export class Game {
       prompt: this.currentPrompt,
       boat: this.boat,
       docked: this.docked,
+      outcome: this.outcome,
     });
   }
 
@@ -117,23 +120,25 @@ export class Game {
       this.timeLeft = Math.max(0, this.timeLeft - dt);
       this.boat.update(dt, this.keys);
 
-      const atDock = this.boat.isAtDock();
-      if (atDock && !this.docked) {
+      if (this.boat.isAtDock()) {
         this.docked = true;
         this.score += 50;
-        this.onFeedback('+50 pts! Docked!', 'success');
-      } else if (!atDock && this.docked) {
-        this.docked = false;
-      }
-
-      this._emitUpdate();
-
-      if (this.timeLeft <= 0) {
+        this.outcome = 'win';
         this._stopLoop();
+        this._emitUpdate();
         this._setState(GameState.GAME_OVER);
         return;
       }
 
+      if (this.timeLeft <= 0) {
+        this.outcome = 'lose';
+        this._stopLoop();
+        this._emitUpdate();
+        this._setState(GameState.GAME_OVER);
+        return;
+      }
+
+      this._emitUpdate();
       this._rafId = requestAnimationFrame(tick);
     };
     this._rafId = requestAnimationFrame(tick);

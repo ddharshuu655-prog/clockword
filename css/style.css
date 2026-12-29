@@ -403,6 +403,40 @@ body {
   top: 56%;
 }
 
+.rock-3 {
+  display: none;
+  width: 36px;
+  height: 28px;
+  left: 70%;
+  top: 64%;
+}
+
+/* Level 2 pond layout */
+.pond-screen.level-2 {
+  background: radial-gradient(circle at 50% 35%, #164e63 0%, #0f2942 55%, #091526 100%);
+}
+
+.pond-screen.level-2 .pond-dock {
+  top: 8%;
+  right: 10%;
+}
+
+.pond-screen.level-2 .rock-1 {
+  left: 32%;
+  top: 62%;
+}
+
+.pond-screen.level-2 .rock-2 {
+  width: 42px;
+  height: 30px;
+  left: 52%;
+  top: 42%;
+}
+
+.pond-screen.level-2 .rock-3 {
+  display: block;
+}
+
 .instructions-list {
   list-style: none;
   text-align: left;

@@ -7,6 +7,8 @@ export class UIController {
     this.gravityEl = document.getElementById('gravity-value');
     this.promptEl = document.getElementById('prompt-display');
     this.finalScoreEl = document.getElementById('final-score');
+    this.gameOverTitleEl = document.getElementById('gameover-title');
+    this.gameOverSubtitleEl = document.getElementById('gameover-subtitle');
     this.feedbackEl = document.getElementById('feedback-msg');
     this.wordForm = document.getElementById('word-form');
     this.wordInput = document.getElementById('word-input');
@@ -54,10 +56,19 @@ export class UIController {
     }
   }
 
-  updateHUD({ score, timeLeft, prompt, boat, docked }) {
+  updateHUD({ score, timeLeft, prompt, boat, docked, outcome }) {
     this.scoreEl.textContent = String(score);
     this.timerEl.textContent = String(timeLeft);
     this.finalScoreEl.textContent = String(score);
+    if (this.gameOverTitleEl && this.gameOverSubtitleEl) {
+      if (outcome === 'win') {
+        this.gameOverTitleEl.textContent = 'Level 1 Complete!';
+        this.gameOverSubtitleEl.textContent = 'You reached the dock in time (+50 pts)!';
+      } else if (outcome === 'lose') {
+        this.gameOverTitleEl.textContent = "Time's Up!";
+        this.gameOverSubtitleEl.textContent = "You didn't reach the dock in time.";
+      }
+    }
     if (prompt) {
       this.promptEl.textContent = prompt;
     }

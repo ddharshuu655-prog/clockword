@@ -5,19 +5,29 @@ export const POND_WALLS = Object.freeze({
   bottom: 90,
 });
 
-export const DOCK_ZONE = Object.freeze({
-  x: 84,
-  y: 15,
-  radius: 10,
+export const LEVELS = Object.freeze({
+  1: {
+    start: { x: 50, y: 75 },
+    dock: { x: 84, y: 15, radius: 10 },
+    obstacles: [
+      { x: 36, y: 46, radius: 7 },
+      { x: 66, y: 56, radius: 7.5 },
+    ],
+  },
+  2: {
+    start: { x: 16, y: 80 },
+    dock: { x: 82, y: 18, radius: 9.5 },
+    obstacles: [
+      { x: 32, y: 62, radius: 7.5 },
+      { x: 52, y: 42, radius: 8 },
+      { x: 70, y: 64, radius: 7.5 },
+    ],
+  },
 });
-
-export const LEVEL_1_OBSTACLES = Object.freeze([
-  { x: 36, y: 46, radius: 7 },
-  { x: 66, y: 56, radius: 7.5 },
-]);
 
 export class Boat {
   constructor() {
+    this.level = 1;
     this.x = 50; // percentage (0-100)
     this.y = 75; // percentage (0-100)
     this.vx = 0;
@@ -30,9 +40,15 @@ export class Boat {
     this.facing = 1; // 1 = right, -1 = left
   }
 
+  setLevel(level) {
+    this.level = LEVELS[level] ? level : 1;
+    this.reset();
+  }
+
   reset() {
-    this.x = 50;
-    this.y = 75;
+    const cfg = LEVELS[this.level];
+    this.x = cfg.start.x;
+    this.y = cfg.start.y;
     this.vx = 0;
     this.vy = 0;
     this.gx = 0;
@@ -100,8 +116,9 @@ export class Boat {
       this.vy = -Math.abs(this.vy) * bounce;
     }
 
-    // Level 1 obstacle collisions
-    for (const obs of LEVEL_1_OBSTACLES) {
+    // Level obstacle collisions
+    const obstacles = LEVELS[this.level].obstacles;
+    for (const obs of obstacles) {
       const dx = this.x - obs.x;
       const dy = this.y - obs.y;
       const dist = Math.hypot(dx, dy);
@@ -120,7 +137,8 @@ export class Boat {
   }
 
   isAtDock() {
-    const dist = Math.hypot(this.x - DOCK_ZONE.x, this.y - DOCK_ZONE.y);
-    return dist <= DOCK_ZONE.radius;
+    const dock = LEVELS[this.level].dock;
+    const dist = Math.hypot(this.x - dock.x, this.y - dock.y);
+    return dist <= dock.radius;
   }
 }

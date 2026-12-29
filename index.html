@@ -54,6 +54,7 @@
           <div id="pond-dock" class="pond-dock" aria-hidden="true"></div>
           <div class="pond-obstacle rock-1" aria-hidden="true"></div>
           <div class="pond-obstacle rock-2" aria-hidden="true"></div>
+          <div class="pond-obstacle rock-3" aria-hidden="true"></div>
           <div id="pond-boat" class="pond-boat" aria-hidden="true">
             <span class="boat-sail"></span>
             <span class="boat-hull"></span>
@@ -87,7 +88,8 @@
       </section>
 
       <section id="gameover-screen" class="screen">
-        <h2>Time's Up!</h2>
+        <h2 id="gameover-title">Time's Up!</h2>
+        <p id="gameover-subtitle">You didn't reach the dock in time.</p>
         <p>Final Score: <strong id="final-score">0</strong></p>
         <button id="restart-btn" class="btn btn-primary">Play Again</button>
       </section>
