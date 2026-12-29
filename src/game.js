@@ -1,4 +1,5 @@
 import { pickPrompt, isValidWord } from './words.js';
+import { Boat } from './boat.js';
 
 export const GameState = Object.freeze({
   MENU: 'MENU',
@@ -25,6 +26,8 @@ export class Game {
     this.timeLeft = this.durationSeconds;
     this.currentPrompt = '';
     this.usedWords = new Set();
+    this.boat = new Boat();
+    this.keys = new Set();
 
     this._rafId = null;
     this._lastTick = 0;
@@ -34,6 +37,8 @@ export class Game {
     this.score = 0;
     this.timeLeft = this.durationSeconds;
     this.usedWords.clear();
+    this.boat.reset();
+    this.keys.clear();
     this.currentPrompt = pickPrompt();
     this._setState(GameState.PLAYING);
     this.onFeedback('', 'neutral');
@@ -95,6 +100,7 @@ export class Game {
       score: this.score,
       timeLeft: Math.ceil(this.timeLeft),
       prompt: this.currentPrompt,
+      boat: this.boat,
     });
   }
 
@@ -106,6 +112,7 @@ export class Game {
       this._lastTick = now;
 
       this.timeLeft = Math.max(0, this.timeLeft - dt);
+      this.boat.update(dt, this.keys);
       this._emitUpdate();
 
       if (this.timeLeft <= 0) {

@@ -311,3 +311,38 @@ body {
     translate: 0 -4px;
   }
 }
+
+/* Tiny pond boat */
+.pond-boat {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: 36px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.06s linear;
+}
+
+.boat-hull {
+  position: absolute;
+  bottom: 0;
+  left: 2px;
+  width: 32px;
+  height: 11px;
+  background: linear-gradient(to bottom, #b45309, #78350f);
+  border-radius: 2px 2px 12px 12px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.boat-sail {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  width: 0;
+  height: 0;
+  border-left: 2px solid #e5e7eb;
+  border-bottom: 14px solid #fef3c7;
+  border-right: 12px solid transparent;
+}
