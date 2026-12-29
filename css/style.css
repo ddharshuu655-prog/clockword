@@ -55,7 +55,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 64px;
+  min-width: 58px;
+  padding: 6px 10px;
+  background: rgba(15, 17, 23, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
 .hud-label {
@@ -88,6 +92,18 @@ body {
 
 .screen.active {
   display: flex;
+  animation: screen-in 0.25s ease-out;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .prompt-display {
@@ -144,7 +160,15 @@ body {
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -338,9 +362,19 @@ body {
   left: 2px;
   width: 32px;
   height: 11px;
-  background: linear-gradient(to bottom, #b45309, #78350f);
+  background: linear-gradient(to bottom, #d97706, #78350f);
   border-radius: 2px 2px 12px 12px;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 8px rgba(167, 243, 208, 0.2);
+  animation: boat-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes boat-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
 }
 
 .boat-sail {
