@@ -4,6 +4,7 @@ export class UIController {
   constructor() {
     this.scoreEl = document.getElementById('score-value');
     this.timerEl = document.getElementById('timer-value');
+    this.gravityEl = document.getElementById('gravity-value');
     this.promptEl = document.getElementById('prompt-display');
     this.finalScoreEl = document.getElementById('final-score');
     this.feedbackEl = document.getElementById('feedback-msg');
@@ -64,6 +65,10 @@ export class UIController {
       this.boatEl.style.left = `${boat.x}%`;
       this.boatEl.style.top = `${boat.y}%`;
       this.boatEl.style.transform = `translate(-50%, -50%) scaleX(${boat.facing})`;
+      if (this.gravityEl) {
+        const arrow = boat.gx < 0 ? '←' : boat.gx > 0 ? '→' : boat.gy < 0 ? '↑' : '↓';
+        this.gravityEl.textContent = arrow;
+      }
     }
     if (this.dockEl) {
       this.dockEl.classList.toggle('docked', Boolean(docked));
