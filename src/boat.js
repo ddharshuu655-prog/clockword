@@ -38,6 +38,10 @@ export class Boat {
     this.drag = 2.2; // water resistance
     this.maxSpeed = 52; // % per second
     this.facing = 1; // 1 = right, -1 = left
+    this.energy = 100;
+    this.maxEnergy = 100;
+    this.tiltCost = 15;
+    this.energyRegen = 6; // per second
     this.blocker = { x: 50, y: 30, vx: 24, radius: 8, minX: 20, maxX: 80 };
   }
 
@@ -55,7 +59,12 @@ export class Boat {
     this.gx = 0;
     this.gy = 1;
     this.facing = 1;
+    this.energy = this.maxEnergy;
     this.blocker = { x: 50, y: 30, vx: 24, radius: 8, minX: 20, maxX: 80 };
+  }
+
+  addEnergy(amount) {
+    this.energy = Math.min(this.maxEnergy, this.energy + amount);
   }
 
   /**
@@ -64,25 +73,42 @@ export class Boat {
    * @param {Set<string>} keys
    */
   update(dt, keys) {
+    this.energy = Math.min(this.maxEnergy, this.energy + this.energyRegen * dt);
+
+    let nextGx = this.gx;
+    let nextGy = this.gy;
+    let nextFacing = this.facing;
+
     if (keys.has('ArrowLeft') || keys.has('KeyA')) {
-      this.gx = -1;
-      this.gy = 0;
-      this.facing = -1;
+      nextGx = -1;
+      nextGy = 0;
+      nextFacing = -1;
     } else if (keys.has('ArrowRight') || keys.has('KeyD')) {
-      this.gx = 1;
-      this.gy = 0;
-      this.facing = 1;
+      nextGx = 1;
+      nextGy = 0;
+      nextFacing = 1;
     } else if (keys.has('ArrowUp') || keys.has('KeyW')) {
-      this.gx = 0;
-      this.gy = -1;
+      nextGx = 0;
+      nextGy = -1;
     } else if (keys.has('ArrowDown') || keys.has('KeyS')) {
-      this.gx = 0;
-      this.gy = 1;
+      nextGx = 0;
+      nextGy = 1;
     }
 
-    // Apply gravity acceleration
+    if ((nextGx !== this.gx || nextGy !== this.gy) && this.energy >= this.tiltCost) {
+      this.gx = nextGx;
+      this.gy = nextGy;
+      this.facing = nextFacing;
+      this.energy -= this.tiltCost;
+    }
+
+    // Apply gravity acceleration (plus gentle Level 2 water current)
     this.vx += this.gx * this.gravity * dt;
     this.vy += this.gy * this.gravity * dt;
+    if (this.level === 2) {
+      this.vx += 12 * dt;
+      this.vy += 6 * dt;
+    }
 
     // Apply water drag
     const damping = Math.max(0, 1 - this.drag * dt);
@@ -145,6 +171,9 @@ export class Boat {
         if (dot < 0) {
           this.vx -= (1 + bounce) * dot * nx;
           this.vy -= (1 + bounce) * dot * ny;
+          if (this.level === 2) {
+            this.energy = Math.max(0, this.energy - 10);
+          }
         }
       }
     }

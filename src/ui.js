@@ -6,6 +6,7 @@ export class UIController {
     this.levelEl = document.getElementById('level-value');
     this.timerEl = document.getElementById('timer-value');
     this.gravityEl = document.getElementById('gravity-value');
+    this.energyEl = document.getElementById('energy-value');
     this.promptEl = document.getElementById('prompt-display');
     this.finalScoreEl = document.getElementById('final-score');
     this.gameOverTitleEl = document.getElementById('gameover-title');
@@ -94,6 +95,9 @@ export class UIController {
       if (this.gravityEl) {
         const arrow = boat.gx < 0 ? '←' : boat.gx > 0 ? '→' : boat.gy < 0 ? '↑' : '↓';
         this.gravityEl.textContent = arrow;
+      }
+      if (this.energyEl) {
+        this.energyEl.textContent = `${Math.round(boat.energy)}%`;
       }
     }
     if (this.dockEl) {

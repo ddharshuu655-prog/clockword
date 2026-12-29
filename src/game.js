@@ -23,7 +23,7 @@ export class Game {
     this.durationSeconds = 60;
     this.state = GameState.MENU;
     this.score = 0;
-    this.timeLeft = this.durationSeconds;
+    this.timeLeft = this.level === 2 ? 45 : this.durationSeconds;
     this.currentPrompt = '';
     this.usedWords = new Set();
     this.boat = new Boat();
@@ -43,7 +43,7 @@ export class Game {
       this.level = 1;
       this.score = 0;
     }
-    this.timeLeft = this.durationSeconds;
+    this.timeLeft = this.level === 2 ? 45 : this.durationSeconds;
     this.usedWords.clear();
     this.boat.setLevel(this.level);
     this.keys.clear();
@@ -71,7 +71,7 @@ export class Game {
   quitToMenu() {
     this._stopLoop();
     this.score = 0;
-    this.timeLeft = this.durationSeconds;
+    this.timeLeft = this.level === 2 ? 45 : this.durationSeconds;
     this._setState(GameState.MENU);
     this._emitUpdate();
   }
@@ -95,8 +95,9 @@ export class Game {
     this.usedWords.add(word);
     const points = word.length * 10;
     this.score += points;
+    this.boat.addEnergy(20);
     this.currentPrompt = pickPrompt();
-    this.onFeedback(`+${points} pts!`, 'success');
+    this.onFeedback(`+${points} pts! +20 Energy`, 'success');
     this._emitUpdate();
   }
 
