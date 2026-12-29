@@ -378,3 +378,27 @@ body {
   border-color: var(--success);
   box-shadow: 0 0 14px rgba(34, 197, 94, 0.65);
 }
+
+/* Level 1 pond obstacles */
+.pond-obstacle {
+  position: absolute;
+  border-radius: 48% 52% 44% 56%;
+  background: radial-gradient(circle at 35% 30%, #9ca3af, #4b5563 70%, #374151);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.rock-1 {
+  width: 34px;
+  height: 26px;
+  left: 36%;
+  top: 46%;
+}
+
+.rock-2 {
+  width: 38px;
+  height: 28px;
+  left: 66%;
+  top: 56%;
+}

@@ -11,6 +11,11 @@ export const DOCK_ZONE = Object.freeze({
   radius: 10,
 });
 
+export const LEVEL_1_OBSTACLES = Object.freeze([
+  { x: 36, y: 46, radius: 7 },
+  { x: 66, y: 56, radius: 7.5 },
+]);
+
 export class Boat {
   constructor() {
     this.x = 50; // percentage (0-100)
@@ -93,6 +98,24 @@ export class Boat {
     } else if (this.y >= POND_WALLS.bottom) {
       this.y = POND_WALLS.bottom;
       this.vy = -Math.abs(this.vy) * bounce;
+    }
+
+    // Level 1 obstacle collisions
+    for (const obs of LEVEL_1_OBSTACLES) {
+      const dx = this.x - obs.x;
+      const dy = this.y - obs.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0 && dist < obs.radius) {
+        const nx = dx / dist;
+        const ny = dy / dist;
+        this.x = obs.x + nx * obs.radius;
+        this.y = obs.y + ny * obs.radius;
+        const dot = this.vx * nx + this.vy * ny;
+        if (dot < 0) {
+          this.vx -= (1 + bounce) * dot * nx;
+          this.vy -= (1 + bounce) * dot * ny;
+        }
+      }
     }
   }
 
