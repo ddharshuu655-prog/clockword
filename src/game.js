@@ -30,16 +30,22 @@ export class Game {
     this.keys = new Set();
     this.docked = false;
     this.outcome = null;
+    this.level = 1;
 
     this._rafId = null;
     this._lastTick = 0;
   }
 
   start() {
-    this.score = 0;
+    if (this.outcome === 'win' && this.level === 1) {
+      this.level = 2;
+    } else if (this.outcome === 'lose' || this.state === GameState.MENU) {
+      this.level = 1;
+      this.score = 0;
+    }
     this.timeLeft = this.durationSeconds;
     this.usedWords.clear();
-    this.boat.reset();
+    this.boat.setLevel(this.level);
     this.keys.clear();
     this.docked = false;
     this.outcome = null;
@@ -107,6 +113,7 @@ export class Game {
       boat: this.boat,
       docked: this.docked,
       outcome: this.outcome,
+      level: this.level,
     });
   }
 

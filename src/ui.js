@@ -3,6 +3,7 @@ import { GameState } from './game.js';
 export class UIController {
   constructor() {
     this.scoreEl = document.getElementById('score-value');
+    this.levelEl = document.getElementById('level-value');
     this.timerEl = document.getElementById('timer-value');
     this.gravityEl = document.getElementById('gravity-value');
     this.promptEl = document.getElementById('prompt-display');
@@ -56,14 +57,23 @@ export class UIController {
     }
   }
 
-  updateHUD({ score, timeLeft, prompt, boat, docked, outcome }) {
+  updateHUD({ score, timeLeft, prompt, boat, docked, outcome, level }) {
     this.scoreEl.textContent = String(score);
+    if (this.levelEl && level) {
+      this.levelEl.textContent = String(level);
+    }
+    if (this.screens[GameState.PLAYING] && level) {
+      this.screens[GameState.PLAYING].classList.toggle('level-2', level === 2);
+    }
     this.timerEl.textContent = String(timeLeft);
     this.finalScoreEl.textContent = String(score);
     if (this.gameOverTitleEl && this.gameOverSubtitleEl) {
       if (outcome === 'win') {
-        this.gameOverTitleEl.textContent = 'Level 1 Complete!';
-        this.gameOverSubtitleEl.textContent = 'You reached the dock in time (+50 pts)!';
+        this.gameOverTitleEl.textContent = level === 2 ? 'You Beat Clockword!' : 'Level 1 Complete!';
+        this.gameOverSubtitleEl.textContent =
+          level === 2
+            ? 'You navigated the Level 2 pond and reached the dock!'
+            : 'You reached the dock in time (+50 pts)! Click Play Again for Level 2.';
       } else if (outcome === 'lose') {
         this.gameOverTitleEl.textContent = "Time's Up!";
         this.gameOverSubtitleEl.textContent = "You didn't reach the dock in time.";
