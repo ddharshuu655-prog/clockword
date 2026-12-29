@@ -437,6 +437,23 @@ body {
   display: block;
 }
 
+.pond-blocker {
+  display: none;
+  position: absolute;
+  width: 48px;
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(to bottom, #a16207, #713f12);
+  border: 1px solid #ca8a04;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.pond-screen.level-2 .pond-blocker {
+  display: block;
+}
+
 .instructions-list {
   list-style: none;
   text-align: left;

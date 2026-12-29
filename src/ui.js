@@ -15,6 +15,7 @@ export class UIController {
     this.wordInput = document.getElementById('word-input');
     this.boatEl = document.getElementById('pond-boat');
     this.dockEl = document.getElementById('pond-dock');
+    this.blockerEl = document.getElementById('pond-blocker');
 
     this.screens = {
       [GameState.MENU]: document.getElementById('menu-screen'),
@@ -86,6 +87,10 @@ export class UIController {
       this.boatEl.style.left = `${boat.x}%`;
       this.boatEl.style.top = `${boat.y}%`;
       this.boatEl.style.transform = `translate(-50%, -50%) scaleX(${boat.facing})`;
+      if (this.blockerEl && boat.blocker) {
+        this.blockerEl.style.left = `${boat.blocker.x}%`;
+        this.blockerEl.style.top = `${boat.blocker.y}%`;
+      }
       if (this.gravityEl) {
         const arrow = boat.gx < 0 ? '←' : boat.gx > 0 ? '→' : boat.gy < 0 ? '↑' : '↓';
         this.gravityEl.textContent = arrow;

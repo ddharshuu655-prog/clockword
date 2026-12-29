@@ -38,6 +38,7 @@ export class Boat {
     this.drag = 2.2; // water resistance
     this.maxSpeed = 52; // % per second
     this.facing = 1; // 1 = right, -1 = left
+    this.blocker = { x: 50, y: 30, vx: 24, radius: 8, minX: 20, maxX: 80 };
   }
 
   setLevel(level) {
@@ -54,6 +55,7 @@ export class Boat {
     this.gx = 0;
     this.gy = 1;
     this.facing = 1;
+    this.blocker = { x: 50, y: 30, vx: 24, radius: 8, minX: 20, maxX: 80 };
   }
 
   /**
@@ -117,7 +119,19 @@ export class Boat {
     }
 
     // Level obstacle collisions
-    const obstacles = LEVELS[this.level].obstacles;
+    const obstacles = [...LEVELS[this.level].obstacles];
+    if (this.level === 2) {
+      this.blocker.x += this.blocker.vx * dt;
+      if (this.blocker.x <= this.blocker.minX) {
+        this.blocker.x = this.blocker.minX;
+        this.blocker.vx = Math.abs(this.blocker.vx);
+      } else if (this.blocker.x >= this.blocker.maxX) {
+        this.blocker.x = this.blocker.maxX;
+        this.blocker.vx = -Math.abs(this.blocker.vx);
+      }
+      obstacles.push(this.blocker);
+    }
+
     for (const obs of obstacles) {
       const dx = this.x - obs.x;
       const dy = this.y - obs.y;
