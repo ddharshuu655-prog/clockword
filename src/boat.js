@@ -1,3 +1,10 @@
+export const POND_WALLS = Object.freeze({
+  left: 8,
+  right: 92,
+  top: 12,
+  bottom: 90,
+});
+
 export class Boat {
   constructor() {
     this.x = 50; // percentage (0-100)
@@ -61,24 +68,25 @@ export class Boat {
       this.vy *= scale;
     }
 
-    // Integrate position and clamp to pond bounds
+    // Integrate position and check pond wall collisions
     this.x += this.vx * dt;
     this.y += this.vy * dt;
 
-    if (this.x < 8) {
-      this.x = 8;
-      this.vx = 0;
-    } else if (this.x > 92) {
-      this.x = 92;
-      this.vx = 0;
+    const bounce = 0.25;
+    if (this.x <= POND_WALLS.left) {
+      this.x = POND_WALLS.left;
+      this.vx = Math.abs(this.vx) * bounce;
+    } else if (this.x >= POND_WALLS.right) {
+      this.x = POND_WALLS.right;
+      this.vx = -Math.abs(this.vx) * bounce;
     }
 
-    if (this.y < 12) {
-      this.y = 12;
-      this.vy = 0;
-    } else if (this.y > 90) {
-      this.y = 90;
-      this.vy = 0;
+    if (this.y <= POND_WALLS.top) {
+      this.y = POND_WALLS.top;
+      this.vy = Math.abs(this.vy) * bounce;
+    } else if (this.y >= POND_WALLS.bottom) {
+      this.y = POND_WALLS.bottom;
+      this.vy = -Math.abs(this.vy) * bounce;
     }
   }
 }
