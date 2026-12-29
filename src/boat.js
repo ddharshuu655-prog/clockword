@@ -68,6 +68,29 @@ export class Boat {
   }
 
   /**
+   * Shift gravity to a cardinal direction ('up'|'down'|'left'|'right') if energy allows.
+   * @param {'up'|'down'|'left'|'right'} dir
+   */
+  setGravityDirection(dir) {
+    const map = {
+      left: [-1, 0, -1],
+      right: [1, 0, 1],
+      up: [0, -1, this.facing],
+      down: [0, 1, this.facing],
+    };
+    const next = map[dir];
+    if (!next) return;
+
+    const [nextGx, nextGy, nextFacing] = next;
+    if ((nextGx !== this.gx || nextGy !== this.gy) && this.energy >= this.tiltCost) {
+      this.gx = nextGx;
+      this.gy = nextGy;
+      this.facing = nextFacing;
+      this.energy -= this.tiltCost;
+    }
+  }
+
+  /**
    * Update gravity direction from 4-way input, then integrate velocity & position.
    * @param {number} dt
    * @param {Set<string>} keys

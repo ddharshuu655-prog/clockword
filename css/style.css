@@ -473,3 +473,20 @@ body {
   font-size: 0.78rem;
   color: rgba(232, 236, 244, 0.7);
 }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dpad {
+  display: flex;
+  gap: 4px;
+}
+
+.dpad-btn {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  line-height: 1;
+}
