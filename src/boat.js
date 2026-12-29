@@ -5,6 +5,12 @@ export const POND_WALLS = Object.freeze({
   bottom: 90,
 });
 
+export const DOCK_ZONE = Object.freeze({
+  x: 84,
+  y: 15,
+  radius: 10,
+});
+
 export class Boat {
   constructor() {
     this.x = 50; // percentage (0-100)
@@ -88,5 +94,10 @@ export class Boat {
       this.y = POND_WALLS.bottom;
       this.vy = -Math.abs(this.vy) * bounce;
     }
+  }
+
+  isAtDock() {
+    const dist = Math.hypot(this.x - DOCK_ZONE.x, this.y - DOCK_ZONE.y);
+    return dist <= DOCK_ZONE.radius;
   }
 }

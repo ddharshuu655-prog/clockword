@@ -28,6 +28,7 @@ export class Game {
     this.usedWords = new Set();
     this.boat = new Boat();
     this.keys = new Set();
+    this.docked = false;
 
     this._rafId = null;
     this._lastTick = 0;
@@ -39,6 +40,7 @@ export class Game {
     this.usedWords.clear();
     this.boat.reset();
     this.keys.clear();
+    this.docked = false;
     this.currentPrompt = pickPrompt();
     this._setState(GameState.PLAYING);
     this.onFeedback('', 'neutral');
@@ -101,6 +103,7 @@ export class Game {
       timeLeft: Math.ceil(this.timeLeft),
       prompt: this.currentPrompt,
       boat: this.boat,
+      docked: this.docked,
     });
   }
 
@@ -113,6 +116,16 @@ export class Game {
 
       this.timeLeft = Math.max(0, this.timeLeft - dt);
       this.boat.update(dt, this.keys);
+
+      const atDock = this.boat.isAtDock();
+      if (atDock && !this.docked) {
+        this.docked = true;
+        this.score += 50;
+        this.onFeedback('+50 pts! Docked!', 'success');
+      } else if (!atDock && this.docked) {
+        this.docked = false;
+      }
+
       this._emitUpdate();
 
       if (this.timeLeft <= 0) {

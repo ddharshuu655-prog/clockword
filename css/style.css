@@ -217,6 +217,7 @@ body {
   height: 140px;
   top: 18%;
   left: 16%;
+  animation-duration: 5s;
 }
 
 .ripple-2 {
@@ -224,6 +225,7 @@ body {
   height: 180px;
   bottom: 12%;
   right: 14%;
+  animation-duration: 7.5s;
   animation-delay: 3s;
 }
 
@@ -242,6 +244,7 @@ body {
   top: 14%;
   left: 8%;
   transform: rotate(-18deg);
+  animation-duration: 4s;
 }
 
 .pad-2 {
@@ -250,6 +253,7 @@ body {
   bottom: 14%;
   left: 14%;
   transform: rotate(28deg);
+  animation-duration: 6.5s;
   animation-delay: 1.5s;
 }
 
@@ -259,6 +263,7 @@ body {
   bottom: 16%;
   right: 10%;
   transform: rotate(-35deg);
+  animation-duration: 5.2s;
   animation-delay: 2.5s;
 }
 
@@ -286,11 +291,13 @@ body {
 .reed-left {
   left: 6px;
   transform: skewX(-6deg);
+  animation: pad-float 4.5s ease-in-out infinite;
 }
 
 .reed-right {
   right: 6px;
   transform: skewX(6deg);
+  animation: pad-float 6s ease-in-out infinite;
 }
 
 @keyframes ripple-expand {
@@ -345,4 +352,29 @@ body {
   border-left: 2px solid #e5e7eb;
   border-bottom: 14px solid #fef3c7;
   border-right: 12px solid transparent;
+}
+
+/* Destination dock */
+.pond-dock {
+  position: absolute;
+  top: 6%;
+  right: 8%;
+  width: 64px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    to right,
+    #92400e 0px,
+    #92400e 10px,
+    #78350f 10px,
+    #78350f 12px
+  );
+  border: 2px solid #b45309;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.pond-dock.docked {
+  border-color: var(--success);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.65);
 }

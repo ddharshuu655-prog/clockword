@@ -10,6 +10,7 @@ export class UIController {
     this.wordForm = document.getElementById('word-form');
     this.wordInput = document.getElementById('word-input');
     this.boatEl = document.getElementById('pond-boat');
+    this.dockEl = document.getElementById('pond-dock');
 
     this.screens = {
       [GameState.MENU]: document.getElementById('menu-screen'),
@@ -52,7 +53,7 @@ export class UIController {
     }
   }
 
-  updateHUD({ score, timeLeft, prompt, boat }) {
+  updateHUD({ score, timeLeft, prompt, boat, docked }) {
     this.scoreEl.textContent = String(score);
     this.timerEl.textContent = String(timeLeft);
     this.finalScoreEl.textContent = String(score);
@@ -63,6 +64,9 @@ export class UIController {
       this.boatEl.style.left = `${boat.x}%`;
       this.boatEl.style.top = `${boat.y}%`;
       this.boatEl.style.transform = `translate(-50%, -50%) scaleX(${boat.facing})`;
+    }
+    if (this.dockEl) {
+      this.dockEl.classList.toggle('docked', Boolean(docked));
     }
   }
 
