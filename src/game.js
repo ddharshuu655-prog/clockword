@@ -1,0 +1,128 @@
+import { pickPrompt, isValidWord } from './words.js';
+
+export const GameState = Object.freeze({
+  MENU: 'MENU',
+  PLAYING: 'PLAYING',
+  PAUSED: 'PAUSED',
+  GAME_OVER: 'GAME_OVER',
+});
+
+export class Game {
+  /**
+   * @param {object} callbacks
+   * @param {(state: string) => void} callbacks.onStateChange
+   * @param {(data: {score: number, timeLeft: number, prompt: string}) => void} callbacks.onUpdate
+   * @param {(msg: string, type: 'success'|'error'|'neutral') => void} callbacks.onFeedback
+   */
+  constructor({ onStateChange, onUpdate, onFeedback }) {
+    this.onStateChange = onStateChange;
+    this.onUpdate = onUpdate;
+    this.onFeedback = onFeedback;
+
+    this.durationSeconds = 60;
+    this.state = GameState.MENU;
+    this.score = 0;
+    this.timeLeft = this.durationSeconds;
+    this.currentPrompt = '';
+    this.usedWords = new Set();
+
+    this._rafId = null;
+    this._lastTick = 0;
+  }
+
+  start() {
+    this.score = 0;
+    this.timeLeft = this.durationSeconds;
+    this.usedWords.clear();
+    this.currentPrompt = pickPrompt();
+    this._setState(GameState.PLAYING);
+    this.onFeedback('', 'neutral');
+    this._emitUpdate();
+    this._startLoop();
+  }
+
+  pause() {
+    if (this.state !== GameState.PLAYING) return;
+    this._stopLoop();
+    this._setState(GameState.PAUSED);
+  }
+
+  resume() {
+    if (this.state !== GameState.PAUSED) return;
+    this._setState(GameState.PLAYING);
+    this._startLoop();
+  }
+
+  quitToMenu() {
+    this._stopLoop();
+    this.score = 0;
+    this.timeLeft = this.durationSeconds;
+    this._setState(GameState.MENU);
+    this._emitUpdate();
+  }
+
+  submitWord(rawInput) {
+    if (this.state !== GameState.PLAYING) return;
+
+    const word = rawInput.trim().toLowerCase();
+    if (!word) return;
+
+    if (this.usedWords.has(word)) {
+      this.onFeedback(`Already used "${word}"`, 'error');
+      return;
+    }
+
+    if (!isValidWord(word, this.currentPrompt)) {
+      this.onFeedback(`"${word}" must include "${this.currentPrompt}"`, 'error');
+      return;
+    }
+
+    this.usedWords.add(word);
+    const points = word.length * 10;
+    this.score += points;
+    this.currentPrompt = pickPrompt();
+    this.onFeedback(`+${points} pts!`, 'success');
+    this._emitUpdate();
+  }
+
+  _setState(nextState) {
+    this.state = nextState;
+    this.onStateChange(nextState);
+  }
+
+  _emitUpdate() {
+    this.onUpdate({
+      score: this.score,
+      timeLeft: Math.ceil(this.timeLeft),
+      prompt: this.currentPrompt,
+    });
+  }
+
+  _startLoop() {
+    this._stopLoop();
+    this._lastTick = performance.now();
+    const tick = (now) => {
+      const dt = (now - this._lastTick) / 1000;
+      this._lastTick = now;
+
+      this.timeLeft = Math.max(0, this.timeLeft - dt);
+      this._emitUpdate();
+
+      if (this.timeLeft <= 0) {
+        this._stopLoop();
+        this._setState(GameState.GAME_OVER);
+        return;
+      }
+
+      this._rafId = requestAnimationFrame(tick);
+    };
+    this._rafId = requestAnimationFrame(tick);
+  }
+
+  _stopLoop() {
+    if (this._rafId !== null) {
+      cancelAnimationFrame(this._rafId);
+      this._rafId = null;
+    }
+  }
+}

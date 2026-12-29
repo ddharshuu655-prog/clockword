@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clockword</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="game-container">
+    <header class="hud">
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span id="score-value" class="hud-value">0</span>
+      </div>
+      <h1 class="game-title">CLOCKWORD</h1>
+      <div class="hud-item">
+        <span class="hud-label">Time</span>
+        <span id="timer-value" class="hud-value">60</span>
+      </div>
+    </header>
+
+    <main id="game-stage" class="game-stage">
+      <section id="menu-screen" class="screen active">
+        <h2>Beat the Clock</h2>
+        <p>Form words before time runs out.</p>
+        <button id="start-btn" class="btn btn-primary">Start Game</button>
+      </section>
+
+      <section id="play-screen" class="screen pond-screen">
+        <div class="pond-backdrop" aria-hidden="true">
+          <div class="pond-ripple ripple-1"></div>
+          <div class="pond-ripple ripple-2"></div>
+          <div class="lily-pad pad-1"></div>
+          <div class="lily-pad pad-2"></div>
+          <div class="lily-pad pad-3">
+            <span class="lotus"></span>
+          </div>
+          <div class="reed-cluster reed-left"></div>
+          <div class="reed-cluster reed-right"></div>
+        </div>
+
+        <div class="pond-foreground">
+          <div id="prompt-display" class="prompt-display">---</div>
+          <form id="word-form" class="word-form" autocomplete="off">
+            <input
+              id="word-input"
+              type="text"
+              class="word-input"
+              placeholder="Type a word..."
+              aria-label="Word input"
+            />
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+          <p id="feedback-msg" class="feedback-msg" aria-live="polite"></p>
+          <div class="controls">
+            <button id="pause-btn" type="button" class="btn btn-secondary">Pause</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen">
+        <h2>Paused</h2>
+        <button id="resume-btn" class="btn btn-primary">Resume</button>
+        <button id="quit-btn" class="btn btn-secondary">Quit to Menu</button>
+      </section>
+
+      <section id="gameover-screen" class="screen">
+        <h2>Time's Up!</h2>
+        <p>Final Score: <strong id="final-score">0</strong></p>
+        <button id="restart-btn" class="btn btn-primary">Play Again</button>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
