@@ -2,40 +2,83 @@ export class Boat {
   constructor() {
     this.x = 50; // percentage (0-100)
     this.y = 75; // percentage (0-100)
-    this.speed = 38; // % per second
+    this.vx = 0;
+    this.vy = 0;
+    this.gx = 0; // -1, 0, or 1
+    this.gy = 1; // -1, 0, or 1 (default: down)
+    this.gravity = 95; // % per second^2
+    this.drag = 2.2; // water resistance
+    this.maxSpeed = 52; // % per second
     this.facing = 1; // 1 = right, -1 = left
   }
 
   reset() {
     this.x = 50;
     this.y = 75;
+    this.vx = 0;
+    this.vy = 0;
+    this.gx = 0;
+    this.gy = 1;
     this.facing = 1;
   }
 
   /**
+   * Update gravity direction from 4-way input, then integrate velocity & position.
    * @param {number} dt
    * @param {Set<string>} keys
    */
   update(dt, keys) {
-    let dx = 0;
-    let dy = 0;
-
-    if (keys.has('ArrowLeft') || keys.has('KeyA')) dx -= 1;
-    if (keys.has('ArrowRight') || keys.has('KeyD')) dx += 1;
-    if (keys.has('ArrowUp') || keys.has('KeyW')) dy -= 1;
-    if (keys.has('ArrowDown') || keys.has('KeyS')) dy += 1;
-
-    if (dx !== 0 && dy !== 0) {
-      const inv = 1 / Math.SQRT2;
-      dx *= inv;
-      dy *= inv;
+    if (keys.has('ArrowLeft') || keys.has('KeyA')) {
+      this.gx = -1;
+      this.gy = 0;
+      this.facing = -1;
+    } else if (keys.has('ArrowRight') || keys.has('KeyD')) {
+      this.gx = 1;
+      this.gy = 0;
+      this.facing = 1;
+    } else if (keys.has('ArrowUp') || keys.has('KeyW')) {
+      this.gx = 0;
+      this.gy = -1;
+    } else if (keys.has('ArrowDown') || keys.has('KeyS')) {
+      this.gx = 0;
+      this.gy = 1;
     }
 
-    if (dx !== 0) {
-      this.facing = dx > 0 ? 1 : -1;
+    // Apply gravity acceleration
+    this.vx += this.gx * this.gravity * dt;
+    this.vy += this.gy * this.gravity * dt;
+
+    // Apply water drag
+    const damping = Math.max(0, 1 - this.drag * dt);
+    this.vx *= damping;
+    this.vy *= damping;
+
+    // Clamp max speed
+    const speed = Math.hypot(this.vx, this.vy);
+    if (speed > this.maxSpeed) {
+      const scale = this.maxSpeed / speed;
+      this.vx *= scale;
+      this.vy *= scale;
     }
 
-    this.x = Math.min(92, Math.max(8, this.x + dx * this.speed * dt));
-    this.y = Math.min(90, Math.max(12, this.y + dy * this.speed * dt));
+    // Integrate position and clamp to pond bounds
+    this.x += this.vx * dt;
+    this.y += this.vy * dt;
+
+    if (this.x < 8) {
+      this.x = 8;
+      this.vx = 0;
+    } else if (this.x > 92) {
+      this.x = 92;
+      this.vx = 0;
+    }
+
+    if (this.y < 12) {
+      this.y = 12;
+      this.vy = 0;
+    } else if (this.y > 90) {
+      this.y = 90;
+      this.vy = 0;
+    }
   }
 }
